@@ -1,5 +1,7 @@
 data/synthetic/*
 !data/synthetic/.gitkeep
+!data/synthetic/*_prompt.md
+!data/synthetic/*_filtered.jsonl
 __pycache__/
 *.pyc
 .env
