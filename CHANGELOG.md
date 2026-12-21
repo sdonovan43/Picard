@@ -7,6 +7,9 @@ This project adheres to Semantic Versioning.
 ### Added
 - System-prompt variant pool (canonical / rephrased x3 / absent) in
   prompts/system_variants.md
+- Two top-up anchors covering variants V2 and V3; golden set complete at 23
+- Few-shot selection rules in prompts/synthesize.md; persona placeholder now
+  points at the in-data V0 canonical string
 
 ## [0.2.0] - 2026-12-21
 ### Added

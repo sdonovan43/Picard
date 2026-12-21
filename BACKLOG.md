@@ -7,9 +7,9 @@ Priority order. Status: [ ] open · [~] in progress · [x] done · [!] blocked
 - [x] Confirm repo visibility: public (ADR 0005, accepted 2026-12-21)
 
 ## P1 — Data foundation
-- [~] Expand golden anchor set from 3 to 20-30 hand-written examples (data/golden/anchors.jsonl)
+- [x] Expand golden anchor set from 3 to 20-30 hand-written examples (data/golden/anchors.jsonl)
 - [x] Define system-prompt variant pool (canonical / rephrased ×3 / absent)
-- [ ] Select 5-10 golden few-shot examples per synthesis batch
+- [x] Select 5-10 golden few-shot examples per synthesis batch
 
 ## P2 — Synthesis & filtering
 - [ ] Generate first synthetic batch (~200 examples) per DATA_SPEC.md composition
