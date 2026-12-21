@@ -4,6 +4,8 @@ All notable changes documented here. Format based on keepachangelog.com.
 This project adheres to Semantic Versioning.
 
 ## [Unreleased]
+
+- P2 started: `scripts/build_synth_prompt.py` assembles synthesis prompts (V0 pulled from golden anchor line 1, cross-checked against the variant pool; placeholders filled by regex, gated); batch 001 prompt assembled at `data/synthetic/batch_001_prompt.md` (9 anchors, quota 60/40/40/30/20/10 of 200). BATCH_LOG.md gains an Anchors column; batch-001 row opened as PENDING.
 ### Added
 - System-prompt variant pool (canonical / rephrased x3 / absent) in
   prompts/system_variants.md

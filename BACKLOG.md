@@ -12,7 +12,7 @@ Priority order. Status: [ ] open · [~] in progress · [x] done · [!] blocked
 - [x] Select 5-10 golden few-shot examples per synthesis batch
 
 ## P2 — Synthesis & filtering
-- [ ] Generate first synthetic batch (~200 examples) per DATA_SPEC.md composition
+- [~] Generate first synthetic batch (~200 examples) per DATA_SPEC.md composition (batch 001 prompt assembled)
 - [ ] Apply CONTRIBUTING.md filter checklist to batch 1; log in data/BATCH_LOG.md
 - [ ] Split held-out 10% into data/eval/
 
