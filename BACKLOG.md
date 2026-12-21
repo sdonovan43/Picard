@@ -5,6 +5,7 @@ Priority order. Status: [ ] open · [~] in progress · [x] done · [!] blocked
 ## P0 — Decisions blocking other work
 - [x] Confirm project spelling: Picard (ADR 0004, accepted 2026-12-21)
 - [x] Confirm repo visibility: public (ADR 0005, accepted 2026-12-21)
+- [ ] File P3/P4 issues on GitHub (blocked: gh unauthenticated — run gh auth login or file by hand)
 
 ## P1 — Data foundation
 - [x] Expand golden anchor set from 3 to 20-30 hand-written examples (data/golden/anchors.jsonl)

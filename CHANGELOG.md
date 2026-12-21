@@ -4,6 +4,8 @@ All notable changes documented here. Format based on keepachangelog.com.
 This project adheres to Semantic Versioning.
 
 ## [Unreleased]
+### Changed
+- `scripts/synth_client.py` tracked (was untracked); stray root `BATCH_LOG.md` removed — provenance log lives in `data/BATCH_LOG.md`
 
 ## [0.3.0] - 2026-12-21
 ### Added
