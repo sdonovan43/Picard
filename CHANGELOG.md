@@ -5,6 +5,9 @@ This project adheres to Semantic Versioning.
 
 ## [Unreleased]
 
+### Changed
+- ROADMAP.md: Phase 2 row states exact batch 001 split; Phase 3 marked staged (runbook + train set ready, adapter pending)
+
 ### Added
 - `scripts/train_lora.md` - P3 smoke-run runbook: config rationale, preconditions, health checks, probe pass criteria, and the result-log template BACKLOG P3 requires
 ### Changed
