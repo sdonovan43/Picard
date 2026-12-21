@@ -10,7 +10,7 @@ Canonical record for the first LoRA run; fill in the Result log at the bottom.
 - Method: direct GGUF LoRA - gguf_file + gguf_packed=True, offload_layers="auto";
   adapter stays unmerged, llama.cpp loads it via --lora.
 - LoRA: r=16, alpha=16, dropout 0, seed 3407.
-  (GitHub issue title said alpha 32; corrected to 16 for a 201-row corpus.)
+  (GitHub issue title said alpha 32; corrected to 16 for a 203-row corpus.)
 - Targets: q/k/v/o_proj + in_proj_qkv, in_proj_z, out_proj
   (attention + Gated DeltaNet, ~14M params).
 - NOT gate/up/down_proj - those hit all 256 routed experts per layer (~0.9B params).
@@ -20,7 +20,7 @@ Canonical record for the first LoRA run; fill in the Result log at the bottom.
 
 ## 2. Data
 
-- Train: data/train/picard_v0_train.jsonl - 201 rows (21 golden + 180 filtered batch-001)
+- Train: data/train/picard_v0_train.jsonl - 203 rows (23 golden + 180 filtered batch-001)
 - Eval: data/train/picard_v0_eval.jsonl - 20 rows, held out, zero train/eval overlap
 - Regenerate: python scripts/convert_train_data.py
 
