@@ -1,0 +1,7 @@
+data/synthetic/*
+!data/synthetic/.gitkeep
+__pycache__/
+*.pyc
+.env
+wandb/
+outputs/
