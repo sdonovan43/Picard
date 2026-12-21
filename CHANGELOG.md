@@ -4,6 +4,9 @@ All notable changes documented here. Format based on keepachangelog.com.
 This project adheres to Semantic Versioning.
 
 ## [Unreleased]
+### Added
+- System-prompt variant pool (canonical / rephrased x3 / absent) in
+  prompts/system_variants.md
 
 ## [0.2.0] - 2026-12-21
 ### Added

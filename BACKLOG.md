@@ -8,7 +8,7 @@ Priority order. Status: [ ] open · [~] in progress · [x] done · [!] blocked
 
 ## P1 — Data foundation
 - [~] Expand golden anchor set from 3 to 20-30 hand-written examples (data/golden/anchors.jsonl)
-- [ ] Define system-prompt variant pool (canonical / rephrased ×3 / absent)
+- [x] Define system-prompt variant pool (canonical / rephrased ×3 / absent)
 - [ ] Select 5-10 golden few-shot examples per synthesis batch
 
 ## P2 — Synthesis & filtering
