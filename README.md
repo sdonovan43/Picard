@@ -21,15 +21,15 @@ from data generated out of a single canonical source of truth.
 | `docs/DATA_SPEC.md` | Dataset composition, filtering, evaluation plan |
 | `docs/adr/` | Decision records (immutable; supersede, don't edit) |
 | `data/golden/` | Hand-written anchor examples |
-| `data/synthetic/` | Generated batches (gitignored until reviewed) |
+| `data/synthetic/` | Filtered batches tracked; raw stays local |
 | `data/eval/` | Held-out evaluation split |
 | `data/BATCH_LOG.md` | Provenance: every batch's generator + prompt version |
 | `prompts/` | Synthesis prompts |
-| `scripts/` | Validator, training notes |
+| `scripts/` | Validator, prompt builder, synthesis, filtering |
 | `BACKLOG.md` / `ROADMAP.md` | What's next, in what order |
 
 ## Status
-Phase 0 (scaffold) — v0.1.0. Next: golden-set expansion (P1).
+Phase 2 (synthesis) — batch 001 complete: 200 filtered examples, all slice quotas met; eval split carved. Next: chat-template conversion + first LoRA run.
 
 ## Conventions
 Conventional Commits · SemVer tags · keep-a-changelog · ADRs in `docs/adr/`

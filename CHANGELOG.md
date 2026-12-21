@@ -5,15 +5,24 @@ This project adheres to Semantic Versioning.
 
 ## [Unreleased]
 
-- .gitignore: `data/synthetic/` now tracks assembled prompts and `*_filtered.jsonl` batches; raw generation output stays local. Fixes the batch 001 prompt being silently untracked in 0506f90.
-
-- P2 started: `scripts/build_synth_prompt.py` assembles synthesis prompts (V0 pulled from golden anchor line 1, cross-checked against the variant pool; placeholders filled by regex, gated); batch 001 prompt assembled at `data/synthetic/batch_001_prompt.md` (9 anchors, quota 60/40/40/30/20/10 of 200). BATCH_LOG.md gains an Anchors column; batch-001 row opened as PENDING.
+## [0.3.0] - 2026-12-21
 ### Added
+- Batch 001 synthesis: 200 filtered examples (180 train / 20 eval) from local Qwen
+  via Unsloth Studio API, meeting the DATA_SPEC quota 60/40/40/30/20/10 exactly
+- Makeup generation run: 131 additional valid examples (multi_turn 52, persona_light 30,
+  boundary 30, de_escalation 19) appended to the raw pool
+- `scripts/makeup_batch.py` — batch makeup generator (API key read from STUDIO_API_KEY env)
+- `scripts/filter_batch.py` — structural checks, slice classification with provenance-based
+  tagging for appended lines, exact-quota selection, variant floor (40 non-V0)
+- Held-out eval split: `data/eval/batch_001_eval_filtered.jsonl` (20 examples)
 - System-prompt variant pool (canonical / rephrased x3 / absent) in
   prompts/system_variants.md
 - Two top-up anchors covering variants V2 and V3; golden set complete at 23
 - Few-shot selection rules in prompts/synthesize.md; persona placeholder now
   points at the in-data V0 canonical string
+### Changed
+- .gitignore: `data/synthetic/` now tracks assembled prompts and `*_filtered.jsonl`
+  batches; raw generation output stays local
 
 ## [0.2.0] - 2026-12-21
 ### Added
