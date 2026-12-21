@@ -5,6 +5,17 @@ This project adheres to Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+### Added
+- Golden anchor set expanded from 3 to 21 hand-written entries, covering all six
+  DATA_SPEC slices (Phase 1 tranche 1)
+### Changed
+- Validator accepts anchors without a system prompt (DATA_SPEC slice 6); when present,
+  the system message must be first and unique
+- Validator prints the exception type for bare assertions instead of an empty message
+### Fixed
+- Trailing newline missing from data/golden/anchors.jsonl
+
 ## [0.1.0] - 2026-12-21
 ### Added
 - Project scaffold: README, canonical persona block, data specification
