@@ -19,7 +19,7 @@ Priority order. Status: [ ] open · [~] in progress · [x] done · [!] blocked
 
 ## P3 — Training
 - [ ] Convert golden+filtered data to Qwen chat-template JSONL
-- [ ] First LoRA run in Unsloth Studio (rank 16, alpha 32, 2 epochs) — record config in scripts/train_lora.md
+- [ ] First LoRA run in Unsloth Studio (rank 16, alpha 32, 2 epochs) — runbook + result log in scripts/train_lora.md
 - [ ] Second run (rank 32, 3 epochs) — compare eval loss
 
 ## P4 — Evaluation & hardening

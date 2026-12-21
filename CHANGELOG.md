@@ -4,6 +4,9 @@ All notable changes documented here. Format based on keepachangelog.com.
 This project adheres to Semantic Versioning.
 
 ## [Unreleased]
+
+### Added
+- `scripts/train_lora.md` - P3 smoke-run runbook: config rationale, preconditions, health checks, probe pass criteria, and the result-log template BACKLOG P3 requires
 ### Changed
 - `scripts/synth_client.py` tracked (was untracked); stray root `BATCH_LOG.md` removed — provenance log lives in `data/BATCH_LOG.md`
 
