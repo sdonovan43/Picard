@@ -29,7 +29,10 @@ from data generated out of a single canonical source of truth.
 | `BACKLOG.md` / `ROADMAP.md` | What's next, in what order |
 
 ## Status
-Phase 2 (synthesis) — batch 001 complete: 200 filtered examples, all slice quotas met; eval split carved. Next: chat-template conversion + first LoRA run.
 
+- **Current phase:** Phase 3 - Training. Runbook committed (`scripts/train_lora.md`); training, conversion, and probe scripts land next.
+- **Phase 1 - done:** canonical persona (`CANONICAL_PERSONA.md`) and 23 hand-written golden anchors (`data/golden/anchors.jsonl`).
+- **Phase 2 - done (Batch 001):** 200 synthetic examples generated, filtered, and split into 180 train + 20 held-out eval; slice quotas met, provenance logged (`data/BATCH_LOG.md`).
+- **Next:** execute the P3 smoke test per the runbook - direct LoRA on the UD-Q4_K_XL GGUF, attention+Gated DeltaNet targets, then bare-prompt persona probes with no system prompt.
 ## Conventions
 Conventional Commits · SemVer tags · keep-a-changelog · ADRs in `docs/adr/`
