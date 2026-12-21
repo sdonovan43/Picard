@@ -1,33 +1,35 @@
 # Backlog
 
-Priority order. Status: [ ] open · [~] in progress · [x] done · [!] blocked
+Ranked, unversioned. Grammar follows SnD docs/ROADMAP.md 5: closed items are
+struck through, never deleted; notes carry triage evidence. Open items mirror
+to GitHub Issues when possible; this table stays canonical.
+Epics: E1 Data foundation  E2 Synthesis  E3 Training  E4 Evaluation  E5 Deployment (ROADMAP.md phases).
 
-## P0 — Decisions blocking other work
-- [x] Confirm project spelling: Picard (ADR 0004, accepted 2026-12-21)
-- [x] Confirm repo visibility: public (ADR 0005, accepted 2026-12-21)
-- [ ] File P3/P4 issues on GitHub (blocked: gh unauthenticated — run gh auth login or file by hand)
+| # | Item | Epic | Size | Notes |
+|---|---|---|---|---|
+| 1 | ~~Confirm project spelling: Picard~~ **Done 2026-12-21** | - | - | ADR 0004 accepted |
+| 2 | ~~Confirm repo visibility~~ **Done 2026-12-21** | - | - | Public, ADR 0005 accepted |
+| 3 | ~~Expand golden anchor set to 20-30 hand-written examples~~ **Done 2026-12-21** | E1 | - | 23 anchors, data/golden/anchors.jsonl; all DATA_SPEC slices + all 4 system-prompt variants covered |
+| 4 | ~~Define system-prompt variant pool~~ **Done 2026-12-21** | E1 | - | canonical / rephrased x3 / absent |
+| 5 | ~~Select 5-10 golden few-shot examples per synthesis batch~~ **Done 2026-12-21** | E1 | - | batch-001 used golden few-shots |
+| 6 | ~~Generate first synthetic batch~~ **Done 2026-12-21** | E2 | - | batch-001: 200 selected from 367 survivors + makeup run; logged in data/BATCH_LOG.md |
+| 7 | ~~Apply CONTRIBUTING.md filter checklist to batch 1~~ **Done 2026-12-21** | E2 | - | Structural checks + provenance slice tagging |
+| 8 | ~~Split held-out eval examples~~ **Done 2026-12-21** | E2 | - | batch_001_eval_filtered.jsonl, 20 examples |
+| 9 | ~~Convert golden+filtered data to Qwen chat-template JSONL~~ **Done 2026-12-21** | E3 | - | data/train/picard_v0_train.jsonl, 203 rows (23 anchors + 180 batch-001); verified on disk |
+| 10 | First LoRA smoke run in Unsloth Studio (rank 16, alpha 16, 2 epochs, 203-row corpus) | E3 | M | Runbook committed: scripts/train_lora.md; alpha corrected 32 -> 16 for corpus size; record eval loss curve |
+| 11 | Batch 002 synthesis toward the 500-example gate | E2 | L | ROADMAP Phase 2 exit criterion; batch-001 holds 200 of 500 minimum; gates full training per phase-gate principle |
+| 12 | Second LoRA run (rank 32, 3 epochs) | E3 | M | Compare eval loss vs run #10; only after smoke run reviewed |
+| 13 | Dual-axis eval: persona consistency (judge-scored) + task accuracy | E4 | L | ROADMAP Phase 4 exit criterion |
+| 14 | Forgetting check: math / code / refusal probes vs base model | E4 | M | Guard against catastrophic forgetting |
+| 15 | De-escalation stress test: 10 adversarial "drop the act" turns | E4 | S | Persona must survive pressure without breaking voice |
+| 16 | Drift test: 20+ turn conversations, persona survival at depth | E4 | M | |
+| 17 | ~~Icebox: adapter merge / quantization for local deployment~~ | E5 | - | Icebox - no action |
+| 18 | ~~Icebox: second persona variant (compare datasets, same pipeline)~~ | E5 | - | Icebox - no action |
 
-## P1 — Data foundation
-- [x] Expand golden anchor set from 3 to 20-30 hand-written examples (data/golden/anchors.jsonl)
-- [x] Define system-prompt variant pool (canonical / rephrased ×3 / absent)
-- [x] Select 5-10 golden few-shot examples per synthesis batch
+## RAID-lite (inherited from SnD grammar)
 
-## P2 — Synthesis & filtering
-- [x] Generate first synthetic batch (~200 examples) per DATA_SPEC.md composition (batch-001: 200 selected from 367 survivors + 131-example makeup run)
-- [x] Apply CONTRIBUTING.md filter checklist to batch 1; log in data/BATCH_LOG.md (structural checks + provenance slice tagging)
-- [x] Split held-out 10% into data/eval/ (batch_001_eval_filtered.jsonl, 20 examples)
-
-## P3 — Training
-- [ ] Convert golden+filtered data to Qwen chat-template JSONL
-- [ ] First LoRA run in Unsloth Studio (rank 16, alpha 32, 2 epochs) — runbook + result log in scripts/train_lora.md
-- [ ] Second run (rank 32, 3 epochs) — compare eval loss
-
-## P4 — Evaluation & hardening
-- [ ] Dual-axis eval: persona consistency (judge-model scored) + task accuracy (generic benchmarks)
-- [ ] Forgetting check: math / code / refusal probes vs base model
-- [ ] De-escalation stress test: 10 adversarial "drop the act" turns
-- [ ] Drift test: 20+ turn conversations, persona survival at depth
-
-## Icebox
-- [ ] Adapter merge / quantization for local deployment
-- [ ] Second persona variant (compare datasets, same pipeline)
+| ID | Type | Item | Impact | Mitigation |
+|---|---|---|---|---|
+| P-R1 | Risk | Single-GPU inference queue (Unsloth, 1 slot) | Training and DM server contend for VRAM | Smoke run is small (r=16); schedule around SnD server use |
+| P-R2 | Risk | Synthetic-data voice drift | Model learns narrator-writer voice, not Picard's | Golden anchors as voice bar; dual-axis eval is the gate |
+| P-D1 | Debt | Only 200 of 500 minimum synthesized | Phase 3 gate not fully met for full training | Batch 002 (item #11); smoke run proceeds anyway by design |
