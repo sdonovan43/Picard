@@ -7,7 +7,7 @@ batch, **patch** = fix / process increment). Policy of record:
 [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md).
 
 Each release lists its commit range so any entry can be traced back to source.
-Current release: **v0.3.2** (2026-12-21).
+Current release: **v0.3.3** (2026-12-21).
 
 ## [Unreleased]
 
@@ -16,6 +16,7 @@ Current release: **v0.3.2** (2026-12-21).
 > Canonical ordering lives in BACKLOG.md; nothing here runs ahead of it.
 > Epic-issue mirror (E1-E5, label `epic`) is pending seeding - until
 > it exists, BACKLOG is the sole mirror source.
+- **E3 · Smoke run** (BACKLOG #10): LoRA r=16 / α=16, 2 epochs over 203 train
   rows; runbook `scripts/train_lora.md`; needs the serving model (~22.5 GiB)
   evicted first — risk P-R1
 - **E2 · Batch 002** (BACKLOG #11): gated item — its shape is decided at the
@@ -27,10 +28,31 @@ Current release: **v0.3.2** (2026-12-21).
   task accuracy), de-escalation and forgetting probes; #13 is the Phase-4 exit
 - **E5 · Deployment**: icebox — reopens only after Phase 4 passes
 
+## [0.3.3] - 2026-12-21
+
+Fix-forward on v0.3.2 - three defects that commit introduced, caught by
+reading the pushed file line by line. Docs only.
+Commits: `5faedca..v0.3.3 (tag)`.
+
+### Added
+- **`.gitattributes`** - `* text=auto` plus `*.md text eol=lf`: endings
+  pinned at the source so the CRLF warning cannot come back
+
+### Fixed
+- **Restored the E3 smoke-run bullet** in the Unreleased backlog - the
+  v0.3.2 blockquote repair skipped one line too many and ate the bullet's
+  first line, orphaning its continuation
+- **Resolved the `REPLACEME` placeholder** in the v0.3.2 entry - the range
+  substitution ran before the entry was inserted, so the placeholder
+  shipped verbatim; the range is now the real v0.3.1 commit
+- **Made the line-endings note true** - v0.3.2 claimed CRLF->LF that
+  Windows text-mode writes silently undid; this commit converts at the
+  byte level and pins the result via .gitattributes
+
 ## [0.3.2] - 2026-12-21
 
 Changelog hardening - structure, traceability, live backlog. Docs only.
-Commits: `REPLACEME..v0.3.2 (tag)`.
+Commits: `9242ff5..v0.3.2 (tag)`.
 
 ### Added
 - **Unreleased "Backlog (planned)" mirror** - open items E2-E5 with BACKLOG
