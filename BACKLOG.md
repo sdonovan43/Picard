@@ -1,9 +1,9 @@
 # Backlog
 
-Ranked, unversioned. Grammar follows SnD docs/ROADMAP.md 5: closed items are
+Ranked, unversioned. Grammar follows SnD docs/ROADMAP.md §5: closed items are
 struck through, never deleted; notes carry triage evidence. Open items mirror
 to GitHub Issues when possible; this table stays canonical.
-Epics: E1 Data foundation  E2 Synthesis  E3 Training  E4 Evaluation  E5 Deployment (ROADMAP.md phases).
+Epics: E1 Data foundation · E2 Synthesis · E3 Training · E4 Evaluation · E5 Deployment (ROADMAP.md phases).
 
 | # | Item | Epic | Size | Notes |
 |---|---|---|---|---|
