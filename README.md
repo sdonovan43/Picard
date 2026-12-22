@@ -20,6 +20,7 @@ from data generated out of a single canonical source of truth.
 | `CANONICAL_PERSONA.md` | Persona block — edit here first, always |
 | `docs/DATA_SPEC.md` | Dataset composition, filtering, evaluation plan |
 | `docs/adr/` | Decision records (immutable; supersede, don't edit) |
+| `docs/RELEASE_PROCESS.md` | Versioning policy, ship ritual, Definition of Done |
 | `data/golden/` | Hand-written anchor examples |
 | `data/synthetic/` | Filtered batches tracked; raw stays local |
 | `data/eval/` | Held-out evaluation split |

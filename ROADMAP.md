@@ -11,3 +11,9 @@
 
 Principle: each phase gates the next. No training before the golden set
 defines the voice bar; no deployment before dual-axis eval passes.
+
+## Versioning & release policy
+
+- **Pre-1.0 SemVer:** minor = themed feature batch, patch = fix/hardening/config.
+- Every release gets a CHANGELOG entry with its commit range; tagged and pushed.
+- The full ritual and Definition of Done: [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md).

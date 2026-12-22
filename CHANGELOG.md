@@ -5,15 +5,24 @@ This project adheres to Semantic Versioning.
 
 ## [Unreleased]
 
-### Changed
-- ROADMAP.md: Phase 2 row states exact batch 001 split; Phase 3 marked staged (runbook + train set ready, adapter pending)
+## [0.3.1] - 2026-12-21
+
+Release process — policy and docs only, no code changes. Range `9281383..f1580ab` plus this commit.
 
 ### Added
-- `scripts/train_lora.md` - P3 smoke-run runbook: config rationale, preconditions, health checks, probe pass criteria, and the result-log template BACKLOG P3 requires
+- `docs/RELEASE_PROCESS.md` — version-level policy (minor = themed batch,
+  patch = fix/process), the ship ritual, Definition of Done, and what was
+  deliberately not ported from SnD
+- ROADMAP.md: "Versioning & release policy" section
+
 ### Changed
-- `scripts/synth_client.py` tracked (was untracked); stray root `BATCH_LOG.md` removed — provenance log lives in `data/BATCH_LOG.md`
+- Promoted prior [Unreleased] items into this release: `scripts/train_lora.md`
+  P3 smoke-run runbook (config rationale, health checks, probe criteria);
+  `scripts/synth_client.py` now tracked; stray root `BATCH_LOG.md` removed in
+  favor of `data/BATCH_LOG.md`
 
 ## [0.3.0] - 2026-12-21
+
 ### Added
 - Batch 001 synthesis: 200 filtered examples (180 train / 20 eval) from local Qwen
   via Unsloth Studio API, meeting the DATA_SPEC quota 60/40/40/30/20/10 exactly
