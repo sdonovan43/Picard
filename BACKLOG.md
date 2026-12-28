@@ -16,7 +16,7 @@ Epics: E1 Data foundation · E2 Synthesis · E3 Training · E4 Evaluation · E5 
 | 7 | ~~Apply CONTRIBUTING.md filter checklist to batch 1~~ **Done 2026-12-21** | E2 | - | Structural checks + provenance slice tagging |
 | 8 | ~~Split held-out eval examples~~ **Done 2026-12-21** | E2 | - | batch_001_eval_filtered.jsonl, 20 examples |
 | 9 | ~~Convert golden+filtered data to Qwen chat-template JSONL~~ **Done 2026-12-21** | E3 | - | data/train/picard_v0_train.jsonl, 203 rows (23 anchors + 180 batch-001); verified on disk |
-| 10 | First LoRA smoke run in Unsloth Studio (rank 16, alpha 16, 2 epochs, 203-row corpus) | E3 | M | Runbook committed: scripts/train_lora.md; alpha corrected 32 -> 16 for corpus size; record eval loss curve; in flight 2026-12-27 - runs 1-3 blocked, see P-R3 |
+| 10 | First LoRA smoke run in Unsloth Studio (rank 16, alpha 16, 2 epochs, 203-row corpus) | E3 | M | Runbook committed: scripts/train_lora.md; alpha corrected 32 -> 16 for corpus size; record eval loss curve; in flight 2026-12-27 - runs 1-4 blocked, see P-R3/P-R4 |
 | 11 | Batch 002 synthesis toward the 500-example gate | E2 | L | ROADMAP Phase 2 exit criterion; batch-001 holds 200 of 500 minimum; gates full training per phase-gate principle |
 | 12 | Second LoRA run (rank 32, 3 epochs) | E3 | M | Compare eval loss vs run #10; only after smoke run reviewed |
 | 13 | Dual-axis eval: persona consistency (judge-scored) + task accuracy | E4 | L | ROADMAP Phase 4 exit criterion |
@@ -34,3 +34,4 @@ Epics: E1 Data foundation · E2 Synthesis · E3 Training · E4 Evaluation · E5 
 | P-R2 | Risk | Synthetic-data voice drift | Model learns narrator-writer voice, not Picard's | Golden anchors as voice bar; dual-axis eval is the gate |
 | P-D1 | Debt | Only 200 of 500 minimum synthesized | Phase 3 gate not fully met for full training | Batch 002 (item #11); smoke run proceeds anyway by design |
 | P-R3 | Risk | Triton/torch.compile segfault on Windows (0xC0000005 in libtriton.pyd while compiling decoder blocks) | Smoke run dies before first step | UNSLOTH_COMPILE_DISABLE=1 (verified in unsloth 2026.12.16 source); stale Triton cache moved aside; retry compile later; accept slower steps |
+| P-R4 | Risk | Host RAM exhaustion blocks model load (run 4: 0.29 GiB usable at block-swap fit; suspected stale python from earlier runs) | Training cannot start even with P-R3 worked around | tasklist check, kill stray processes, verify ~25 GiB free, re-run |

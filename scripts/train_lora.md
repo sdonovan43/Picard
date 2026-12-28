@@ -72,11 +72,16 @@ boundary probe all handled; no verbatim Batch-001 parroting.
 - Run 3: torch.compile segfaulted inside Triton (0xC0000005,
   libtriton.pyd) compiling Qwen4Exp decoder blocks. Workaround:
   `UNSLOTH_COMPILE_DISABLE=1` (honored in unsloth 2026.12.16); suspect
-  Triton cache moved to ~/.triton/cache.bak. Run 4 pending.
+  Triton cache moved to ~/.triton/cache.bak. Run 4 attempted - see RAM bullet below.
 - Masking via `assistant_only_loss=True`; no train_on_responses_only
   warning at startup.
 - `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` required to survive
   the bf16 expert-adapter cast on 24 GB.
+- Run 4 attempt: blocked before weight load - block-swap planner found
+  only 0.29 GiB usable host RAM (needs ~5.6 GiB for 10 swapped layers +
+  disk staging). Runs 2-3 loaded fine at ~26.7 GiB free, so suspected
+  stale python processes holding memory. Diagnosis via tasklist; kill
+  strays, re-run.
 
 ## 7. Result log (fill in after the run)
 

@@ -21,6 +21,10 @@ Current release: **v0.3.3** (2026-12-21).
 - **Runbook reality-check** (`scripts/train_lora.md`): memory map for
   24 GB VRAM + ~27 GiB host RAM, ~10 min streaming weight load, Triton
   segfault workaround `UNSLOTH_COMPILE_DISABLE=1` (risk P-R3)
+- **Runbook findings update:** run 4 blocked by host RAM exhaustion
+  (0.29 GiB usable at block-swap fit; suspected stale processes) - risk P-R4
+- **Removed:** unfilled Dependabot starter template (`.github/dependabot2.yml`)
+  - wrong filename, empty ecosystem, dead config (commit b0e4748)
 
 ### Backlog (planned)
 
