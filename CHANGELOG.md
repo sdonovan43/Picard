@@ -11,6 +11,17 @@ Current release: **v0.3.3** (2026-12-21).
 
 ## [Unreleased]
 
+### Added (smoke-run bring-up, 2026-12-27)
+
+- **Smoke-run tooling tracked:** `scripts/train_smoke.py` (packed-GGUF
+  LoRA trainer: auto layer offload, packing to 2048, assistant-only loss
+  via `SFTConfig assistant_only_loss=True`), `scripts/convert_train_data.py`,
+  `scripts/probe_persona.py`, and `data/train/` (203 train / 20 eval rows -
+  the repo carries what trained the model)
+- **Runbook reality-check** (`scripts/train_lora.md`): memory map for
+  24 GB VRAM + ~27 GiB host RAM, ~10 min streaming weight load, Triton
+  segfault workaround `UNSLOTH_COMPILE_DISABLE=1` (risk P-R3)
+
 ### Backlog (planned)
 
 > Canonical ordering lives in BACKLOG.md; nothing here runs ahead of it.

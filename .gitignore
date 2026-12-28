@@ -7,3 +7,5 @@ __pycache__/
 .env
 wandb/
 outputs/
+.venv*/
+unsloth_compiled_cache/
